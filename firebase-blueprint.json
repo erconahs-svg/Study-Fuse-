@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Student or Instructor profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "streak": { "type": "number" },
+        "role": { "type": "string", "enum": ["student", "instructor", "admin"] },
+        "enrolledCourses": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "email", "name"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Educational course item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "instructor": { "type": "string" },
+        "category": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "price": { "type": "number" },
+        "modules": { "type": "array", "items": { "$ref": "#/entities/Module" } }
+      }
+    },
+    "Module": {
+      "title": "Module",
+      "description": "Specific lesson in a course",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Interactive test",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "questions": { "type": "array" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data"
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Course content data"
+    },
+    "/quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Quiz data for courses"
+    }
+  }
+}

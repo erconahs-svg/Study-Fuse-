@@ -1,0 +1,14 @@
+{
+  "name": "Study Fuse",
+  "description": "Premium AI-powered education platform for medical and professional students. Elite design, AI tutor, and gamified learning.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "AI Study Assistant",
+    "Smart Dashboard",
+    "Course Platform",
+    "Gamification Engine"
+  ]
+}
